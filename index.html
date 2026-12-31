@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNews 24H - Tin tức & Sự kiện CNTT</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        :root {
+            --tech-dark: #0f172a;
+            --tech-blue: #2563eb;
+            --tech-cyan: #06b6d4;
+        }
+        body {
+            background-color: #f1f5f9;
+            color: #1e293b;
+        }
+        /* 1. Header */
+        .site-header {
+            min-height: 185px;
+            background: linear-gradient(95deg, rgba(15, 23, 42, 0.92) 0%, rgba(37, 99, 235, 0.80) 100%),
+                        url("images (1).jpg") center/cover no-repeat;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px 32px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .brand-logo {
+            width: 68px;
+            height: 68px;
+            border-radius: 14px;
+            background: #fff;
+            color: var(--tech-dark);
+            font-weight: 800;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+        /* 2. Menu */
+        .main-nav {
+            background-color: var(--tech-dark);
+            border-bottom: 3px solid var(--tech-blue);
+        }
+        .main-nav .nav-link,
+        .main-nav .navbar-brand {
+            color: #f8fafc;
+        }
+        .main-nav .nav-link:hover {
+            color: #67e8f9;
+        }
+        /* 3. Carousel */
+        .fix-hinh {
+            height: 430px;
+            object-fit: cover;
+        }
+        .carousel-overlay {
+            background: linear-gradient(transparent, rgba(15, 23, 42, 0.88));
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 36px 28px 22px;
+            text-align: left;
+        }
+        /* 4. News Cards */
+        .section-title {
+            border-left: 5px solid var(--tech-blue);
+            padding-left: 12px;
+            font-weight: 800;
+            color: var(--tech-dark);
+            text-transform: uppercase;
+        }
+        .tech-lead-img {
+            height: 290px;
+            width: 100%;
+            object-fit: cover;
+        }
+        .tech-side-item img {
+            width: 96px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+        .tech-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: 0.2s ease;
+        }
+        .tech-card:hover {
+            border-color: var(--tech-blue);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.12);
+        }
+        .tech-card img {
+            height: 170px;
+            object-fit: cover;
+        }
+        /* 5. Footer */
+        .site-footer {
+            background-color: var(--tech-dark);
+            color: #cbd5e1;
+        }
+        .site-footer a {
+            color: #e2e8f0;
+            text-decoration: none;
+        }
+        .site-footer a:hover {
+            color: #67e8f9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container px-0 bg-white shadow">
+        <!-- 1. HEADER -->
+        <header class="site-header">
+            <div class="d-flex align-items-center gap-3">
+                <div class="brand-logo">TN24</div>
+                <div>
+                    <h1 class="h2 fw-bold mb-1">TECHNEWS 24H</h1>
+                    <p class="mb-0 text-light opacity-75">Cập nhật tin tức công nghệ, trí tuệ nhân tạo & sự kiện CNTT</p>
+                </div>
+            </div>
+            <div class="text-md-end small">
+                <div class="fw-semibold">Thứ Năm, 31/12/2026</div>
+                <div class="opacity-75">Ban Biên Tập CNTT • TP.HCM</div>
+            </div>
+        </header>
+
+        <!-- 2. MENU (6 mục, 3 mục có menu con) -->
+        <nav class="navbar navbar-expand-lg main-nav sticky-top">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold" href="#">Trang chủ</a>
+                <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#techMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="techMenu">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#tin-moi" role="button" data-bs-toggle="dropdown">Tin công nghệ</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#tin-moi">Trí tuệ nhân tạo (AI)</a></li>
+                                <li><a class="dropdown-item" href="#tin-moi">Điện toán đám mây</a></li>
+                                <li><a class="dropdown-item" href="#tin-moi">Dữ liệu lớn (Big Data)</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#su-kien" role="button" data-bs-toggle="dropdown">Sự kiện</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#su-kien">Hội thảo CNTT</a></li>
+                                <li><a class="dropdown-item" href="#su-kien">Workshop thực hành</a></li>
+                                <li><a class="dropdown-item" href="#su-kien">Ngày hội chuyển đổi số</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#chuyen-muc" role="button" data-bs-toggle="dropdown">Bảo mật & Hệ thống</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#chuyen-muc">An ninh mạng</a></li>
+                                <li><a class="dropdown-item" href="#chuyen-muc">Quản trị hệ thống</a></li>
+                                <li><a class="dropdown-item" href="#chuyen-muc">Sao lưu dữ liệu</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#lich-su-kien">Lịch sự kiện</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#techModal">Đăng ký</a>
+                        </li>
+                    </ul>
+                    <form class="d-flex" role="search">
+                        <input class="form-control form-control-sm me-2" type="search" placeholder="Tìm bài viết...">
+                        <button class="btn btn-primary btn-sm text-nowrap" type="submit">Tìm</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Tin nóng -->
+        <div class="d-flex align-items-center gap-3 px-3 py-2 bg-white border-bottom">
+            <span class="badge bg-danger">TIN NÓNG</span>
+            <div class="small text-secondary text-truncate">
+                Hội nghị AI & An ninh mạng 2026 chính thức mở đăng ký • Báo cáo chuyển đổi số quý IV ghi nhận nhu cầu nhân lực quản trị hệ thống tăng mạnh.
+            </div>
+        </div>
+
+        <!-- 3. CAROUSEL -->
+        <div id="techCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active" data-bs-interval="3000">
+                    <img src="images (5).jpg" class="d-block w-100 fix-hinh" alt="AI 2026">
+                    <div class="carousel-overlay">
+                        <span class="badge bg-primary mb-2">TIÊU ĐIỂM</span>
+                        <h2 class="h4 fw-bold text-white mb-1">Xu hướng Trí tuệ nhân tạo & Dữ liệu lớn 2026</h2>
+                        <p class="small text-light mb-0">Toàn cảnh ứng dụng AI trong vận hành doanh nghiệp và đào tạo.</p>
+                    </div>
+                </div>
+                <div class="carousel-item" data-bs-interval="3000">
+                    <img src="images (3).jpg" class="d-block w-100 fix-hinh" alt="Đô thị thông minh">
+                    <div class="carousel-overlay">
+                        <span class="badge bg-info text-dark mb-2">SỰ KIỆN</span>
+                        <h2 class="h4 fw-bold text-white mb-1">Tuần lễ Chuyển đổi số & Đô thị thông minh</h2>
+                        <p class="small text-light mb-0">Quy tụ chuyên gia hạ tầng, bảo mật và cộng đồng lập trình viên.</p>
+                    </div>
+                </div>
+                <div class="carousel-item" data-bs-interval="3000">
+                    <img src="images (7).jpg" class="d-block w-100 fix-hinh" alt="An ninh mạng">
+                    <div class="carousel-overlay">
+                        <span class="badge bg-danger mb-2">BẢO MẬT</span>
+                        <h2 class="h4 fw-bold text-white mb-1">Giải pháp phòng vệ an ninh mạng đa lớp</h2>
+                        <p class="small text-light mb-0">Khuyến nghị kỹ thuật mới bảo vệ dữ liệu và tài khoản nội bộ.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#techCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#techCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+
+        <!-- 4. NỘI DUNG & 5 HÀNG CARD -->
+        <main class="p-4">
+            <!-- Hàng 1: Bố cục báo điện tử -->
+            <h2 id="tin-moi" class="h5 section-title mb-3">Tiêu điểm hôm nay (Hàng 1)</h2>
+            <div class="row g-4 mb-5">
+                <div class="col-lg-7">
+                    <article class="card h-100 border-0 shadow-sm overflow-hidden">
+                        <img src="images (1).jpg" class="tech-lead-img" alt="Mạng lưới số">
+                        <div class="card-body">
+                            <span class="badge bg-primary mb-2">CHUYỂN ĐỔI SỐ</span>
+                            <h3 class="h5 fw-bold">Doanh nghiệp đẩy mạnh đầu tư mạng lưới số và hạ tầng đám mây</h3>
+                            <p class="small text-secondary mb-2">Kết nối dữ liệu đồng bộ và giám sát thời gian thực giúp tối ưu chi phí vận hành.</p>
+                            <div class="small text-muted">25/12/2026 • Phòng Tin Công Nghệ</div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-lg-5">
+                    <div class="d-flex flex-column gap-3">
+                        <div class="tech-side-item d-flex gap-3 pb-3 border-bottom">
+                            <img src="images (2).jpg" alt="Cloud">
+                            <div>
+                                <div class="small text-primary fw-semibold">AI • 25/12</div>
+                                <h4 class="h6 fw-bold mb-0">Trợ lý AI hỗ trợ cập nhật tin tức công nghệ nhanh chóng</h4>
+                            </div>
+                        </div>
+                        <div class="tech-side-item d-flex gap-3 pb-3 border-bottom">
+                            <img src="images (8).jpg" alt="Điều hành">
+                            <div>
+                                <div class="small text-primary fw-semibold">Hệ thống • 24/12</div>
+                                <h4 class="h6 fw-bold mb-0">Trung tâm điều hành tích hợp cảnh báo sự cố tự động</h4>
+                            </div>
+                        </div>
+                        <div class="tech-side-item d-flex gap-3 pb-3 border-bottom">
+                            <img src="images (7).jpg" alt="Bảo mật">
+                            <div>
+                                <div class="small text-danger fw-semibold">Bảo mật • 24/12</div>
+                                <h4 class="h6 fw-bold mb-0">Áp dụng xác thực đa lớp giảm rủi ro rò rỉ dữ liệu</h4>
+                            </div>
+                        </div>
+                        <div class="tech-side-item d-flex gap-3">
+                            <img src="images (6).jpg" alt="Quy trình">
+                            <div>
+                                <div class="small text-primary fw-semibold">Quy trình • 23/12</div>
+                                <h4 class="h6 fw-bold mb-0">Chuẩn hóa các bước triển khai công nghệ nội bộ</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hàng 2 -->
+            <h2 id="su-kien" class="h5 section-title mb-3">Tin tức & Sự kiện nổi bật (Hàng 2)</h2>
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <article class="card h-100 tech-card">
+                        <img src="images (4).jpg" class="card-img-top" alt="Nền tảng CNTT">
+                        <div class="card-body d-flex flex-column">
+                            <div class="small text-muted mb-1">Kiến thức • 22/12/2026</div>
+                            <h4 class="h6 fw-bold">Lộ trình học nền tảng CNTT cho người mới</h4>
+                            <a href="#" class="btn btn-outline-primary btn-sm mt-auto">Đọc tiếp</a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-3">
+                    <article class="card h-100 tech-card">
+                        <img src="images (5).jpg" class="card-img-top" alt="AI">
+                        <div class="card-body d-flex flex-column">
+                            <div class="small text-muted mb-1">Sự kiện • 26/12/2026</div>
+                            <h4 class="h6 fw-bold">Hội thảo ứng dụng AI thực tiễn</h4>
+                            <a href="#" class="btn btn-outline-primary btn-sm mt-auto">Xem sự kiện</a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-3">
+                    <article class="card h-100 tech-card">
+                        <img src="images (3).jpg" class="card-img-top" alt="Smart City">
+                        <div class="card-body d-flex flex-column">
+                            <div class="small text-muted mb-1">Xu hướng • 21/12/2026</div>
+                            <h4 class="h6 fw-bold">Đô thị thông minh tối ưu giao thông</h4>
+                            <a href="#" class="btn btn-outline-primary btn-sm mt-auto">Đọc tiếp</a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-3">
+                    <article class="card h-100 tech-card">
+                        <img src="images (10).jpg" class="card-img-top" alt="Big Data">
+                        <div class="card-body d-flex flex-column">
+                            <div class="small text-muted mb-1">Dữ liệu • 20/12/2026</div>
+                            <h4 class="h6 fw-bold">Khai thác Big Data dự báo nhu cầu</h4>
+                            <a href="#" class="btn btn-outline-primary btn-sm mt-auto">Đọc tiếp</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Hàng 3 -->
+            <h2 id="chuyen-muc" class="h5 section-title mb-3">Bảo mật & Quản trị hệ thống (Hàng 3)</h2>
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <article class="card h-100 tech-card">
+                        <img src="images (9).jpg" class="card-img-top" alt="Quản trị hệ thống">
+                        <div class="card-body d-flex flex-column">
+                            <div class="small text-muted mb-1">Workshop • 28/12/2026</div>
+                            <h4 class="h6 fw-bold">Thực hành quản trị & sao lưu dữ liệu</h4>
+                            <a href="#" class="btn btn-outline-primary btn-sm mt-auto">Đăng ký</a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-3">
+                    <article class="card h-100 tech-card">
+                        <img src="images (11).jpg" class="card-img-top" alt="Đào tạo CNTT">
+                        <div class="card-body d-flex flex-column">
+                            <div class="small text-muted mb-1">Đào tạo • 19/12/2026</div>
+                            <h4 class="h6 fw-bold">Sinh viên CNTT tranh tài dự án thực tế</h4>
+                            <a href="#" class="btn btn-outline-primary btn-sm mt-auto">Đọc tiếp</a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-3">
+                    <article class="card h-100 tech-card">
+                        <img src="images (12).jpg" class="card-img-top" alt="Phân tích số liệu">
+                        <div class="card-body d-flex flex-column">
+                            <div class="small text-muted mb-1">Báo cáo • 18/12/2026</div>
+                            <h4 class="h6 fw-bold">Trực quan hóa số liệu tăng trưởng</h4>
+                            <a href="#" class="btn btn-outline-primary btn-sm mt-auto">Đọc tiếp</a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-3">
+                    <article class="card h-100 tech-card">
+                        <img src="images (7).jpg" class="card-img-top" alt="An ninh mạng">
+                        <div class="card-body d-flex flex-column">
+                            <div class="small text-muted mb-1">Sự kiện • 30/12/2026</div>
+                            <h4 class="h6 fw-bold">Ngày hội An toàn thông tin 2026</h4>
+                            <a href="#" class="btn btn-outline-primary btn-sm mt-auto">Xem sự kiện</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Hàng 4 -->
+            <h2 class="h5 section-title mb-3">Giải pháp Hạ tầng & Đám mây (Hàng 4)</h2>
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <article class="card h-100 tech-card">
+                        <img src="images (1).jpg" class="card-img-top" alt="Kết nối số">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h6 fw-bold">Giải pháp mạng lưới số</h4>
+                            <p class="small text-secondary">Kết nối ổn định giữa các chi nhánh.</p>
+                            <a href="#" class="btn btn-outline-primary btn-sm mt-auto">Chi tiết</a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-3">
+                    <article class="card h-100 tech-card">
+                        <img src="images (2).jpg" class="card-img-top" alt="Cloud">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h6 fw-bold">Hạ tầng Cloud doanh nghiệp</h4>
+                            <p class="small text-secondary">Mở rộng tài nguyên linh hoạt theo nhu cầu.</p>
+                            <a href="#" class="btn btn-outline-primary btn-sm mt-auto">Chi tiết</a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-3">
+                    <article class="card h-100 tech-card">
+                        <img src="images (8).jpg" class="card-img-top" alt="Giám sát">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h6 fw-bold">Giám sát hệ thống 24/7</h4>
+                            <p class="small text-secondary">Phát hiện và cảnh báo sự cố kịp thời.</p>
+                            <a href="#" class="btn btn-outline-primary btn-sm mt-auto">Chi tiết</a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-3">
+                    <article class="card h-100 tech-card">
+                        <img src="images (6).jpg" class="card-img-top" alt="Quy trình">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h6 fw-bold">Tự động hóa quy trình</h4>
+                            <p class="small text-secondary">Giảm thao tác thủ công và sai sót.</p>
+                            <a href="#" class="btn btn-outline-primary btn-sm mt-auto">Chi tiết</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Hàng 5 -->
+            <h2 class="h5 section-title mb-3">Tài nguyên & Góc chuyên gia (Hàng 5)</h2>
+            <div class="row g-3 mb-5">
+                <div class="col-md-3">
+                    <article class="card h-100 tech-card">
+                        <img src="images.jpg" class="card-img-top" alt="Tài liệu">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h6 fw-bold">Tài liệu nhập môn CNTT</h4>
+                            <p class="small text-secondary">Tổng hợp kiến thức cốt lõi dễ hiểu.</p>
+                            <a href="#" class="btn btn-outline-primary btn-sm mt-auto">Xem thêm</a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-3">
+                    <article class="card h-100 tech-card">
+                        <img src="images (10).jpg" class="card-img-top" alt="Dữ liệu">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h6 fw-bold">Phân tích dữ liệu thực chiến</h4>
+                            <p class="small text-secondary">Ứng dụng báo cáo trực quan trong quản lý.</p>
+                            <a href="#" class="btn btn-outline-primary btn-sm mt-auto">Xem thêm</a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-3">
+                    <article class="card h-100 tech-card">
+                        <img src="images (9).jpg" class="card-img-top" alt="Backup">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h6 fw-bold">Checklist sao lưu định kỳ</h4>
+                            <p class="small text-secondary">Quy chuẩn bảo vệ dữ liệu quan trọng.</p>
+                            <a href="#" class="btn btn-outline-primary btn-sm mt-auto">Xem thêm</a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-3">
+                    <article class="card h-100 tech-card">
+                        <img src="images (12).jpg" class="card-img-top" alt="Báo cáo">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="h6 fw-bold">Báo cáo xu hướng số 2026</h4>
+                            <p class="small text-secondary">Nhận định nổi bật từ các chuyên gia.</p>
+                            <a href="#" class="btn btn-outline-primary btn-sm mt-auto">Xem thêm</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- 5. NỘI DUNG KHÁC: Lịch sự kiện -->
+            <div id="lich-su-kien" class="row g-4">
+                <div class="col-md-8">
+                    <h3 class="h6 fw-bold text-uppercase mb-3">Lịch sự kiện CNTT sắp diễn ra</h3>
+                    <table class="table table-bordered table-hover align-middle small mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Ngày</th>
+                                <th>Tên sự kiện</th>
+                                <th>Hình thức</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>26/12/2026</td>
+                                <td>Hội thảo Ứng dụng AI trong Doanh nghiệp</td>
+                                <td><span class="badge bg-primary">Trực tiếp</span></td>
+                            </tr>
+                            <tr>
+                                <td>28/12/2026</td>
+                                <td>Workshop Quản trị Hệ thống & Backup</td>
+                                <td><span class="badge bg-info text-dark">Online</span></td>
+                            </tr>
+                            <tr>
+                                <td>30/12/2026</td>
+                                <td>Ngày hội An toàn thông tin 2026</td>
+                                <td><span class="badge bg-success">Hybrid</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 rounded-3 h-100 d-flex flex-column justify-content-between bg-dark text-white">
+                        <div>
+                            <h3 class="h6 fw-bold text-uppercase">Đăng ký nhận bản tin</h3>
+                            <p class="small opacity-75">Cập nhật nhanh tin công nghệ và vé mời sự kiện.</p>
+                        </div>
+                        <button class="btn btn-info fw-semibold w-100" data-bs-toggle="modal" data-bs-target="#techModal">Đăng ký ngay</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Modal -->
+        <div class="modal fade" id="techModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">ĐĂNG KÝ SỰ KIỆN / BẢN TIN CNTT</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="text" class="form-control mb-3" placeholder="Họ và tên">
+                        <input type="email" class="form-control" placeholder="Email nhận thông báo">
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Gửi</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="site-footer py-4 px-3 mt-3">
+            <ul class="nav justify-content-center border-bottom border-secondary pb-3 mb-3">
+                <li class="nav-item"><a href="#tin-moi" class="nav-link px-2">Tin công nghệ</a></li>
+                <li class="nav-item"><a href="#su-kien" class="nav-link px-2">Sự kiện</a></li>
+                <li class="nav-item"><a href="#chuyen-muc" class="nav-link px-2">Bảo mật</a></li>
+                <li class="nav-item"><a href="#lich-su-kien" class="nav-link px-2">Lịch sự kiện</a></li>
+            </ul>
+            <p class="text-center small mb-0">© 2026 TechNews 24H — Đạt Văn Tây</p>
+        </footer>
+    </div>
+</body>
+</html>
